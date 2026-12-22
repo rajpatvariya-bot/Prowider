@@ -56,7 +56,7 @@ The requested counter resets on a successful subscription event. There is no aut
 
 ## Deploy on Vercel
 
-1. Import the repository into Vercel and set the project **Root Directory** to `prowider`. Select the Next.js framework preset.
+1. Import the repository into Vercel. Leave Root Directory empty and set the environment variables in Vercel. Select the Next.js framework preset.
 2. Add the environment variables from `.env.example` in the Vercel project settings. Use a MongoDB Atlas connection string with a database name. Configure Atlas network access for your deployment and restrict database credentials to the intended database.
 3. Deploy. Vercel runs `npm run build`. Seed the production database once by running `npm run seed` locally with the production URI supplied securely in the environment. Do not commit secrets.
 4. Configure the payment sender to sign and send the documented webhook. If notifications are needed, configure an HTTPS receiver and monitor the cron and pending deliveries. The included daily cron uses `CRON_SECRET` automatically on Vercel.
